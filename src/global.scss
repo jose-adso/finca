@@ -1,0 +1,174 @@
+/* Import Bootstrap globally (via CDN). Using @import so styles are included in the build output.
+   If you prefer installing bootstrap via npm, replace this with: @import "~bootstrap/dist/css/bootstrap.min.css"; */
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css');
+
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Global Bootstrap-compatible overrides and helpers to improve harmony between
+   Ionic components and Bootstrap utilities. Adjust to taste. */
+
+:root {
+  /* Map a primary color to Ionic variables so bootstrap utilities blend well */
+  --bs-primary: #c82333; /* red-ish to match existing danger color used in app */
+  --ion-color-primary: var(--bs-primary);
+}
+
+body {
+  /* Ensure Bootstrap base font sizing integrates with Ionic */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Allow ion-content to be transparent so the app background shows through */
+ion-content {
+  --background: transparent;
+}
+
+/* Pasture (pasto) theme background and utilities */
+.farm-background {
+  /* Base pale green gradient */
+  background: linear-gradient(180deg, var(--page-background-top), var(--page-background-bottom));
+  /* Add subtle grass stripes via repeating linear gradient */
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.02) 100%),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,0.03) 0 1px, transparent 1px 8px);
+  min-height: 100vh;
+}
+
+/* Apply background to ion-app so it's visible ven when content is transparent */
+ion-app {
+  background: linear-gradient(180deg, var(--page-background-top), var(--page-background-bottom));
+  background-attachment: fixed;
+}
+
+/* Green toolbar for farm look */
+.farm-toolbar ion-toolbar, .farm-toolbar .toolbar-background,
+ion-header ion-toolbar,
+ion-header .toolbar-background {
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+  color: var(--ion-color-primary-contrast);
+}
+
+/* Pasture styled cards */
+.pasture-card {
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(20,75,24,0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  overflow: hidden;
+  position: relative;
+}
+.pasture-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: linear-gradient(90deg, transparent 0%, rgba(47,143,52,0.8) 50%, transparent 100%);
+  clip-path: polygon(0 100%, 4% 42%, 8% 98%, 12% 24%, 16% 100%, 20% 40%, 24% 100%, 100% 100%);
+}
+
+/* Buttons with pasture color */
+.btn-pasture {
+  background: linear-gradient(90deg, var(--ion-color-secondary), var(--ion-color-primary));
+  color: white;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+/* Cow avatar */
+.cow-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  border: 3px solid rgba(255,255,255,0.6);
+}
+
+/* Pasture list item */
+.pasture-list-item {
+  background: linear-gradient(180deg, rgba(47,143,52,0.06), rgba(47,143,52,0.02));
+  border-left: 6px solid var(--ion-color-primary);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Small utility for straw/chalk accent */
+.straw-accent {
+  background: var(--farm-accent);
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #6b4b1d;
+}
+
+/* Utility: center cards like Bootstrap's container utilities */
+.app-container {
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Example: make ion-card look more like a Bootstrap card */
+ion-card {
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,0.06);
+}
+
+/* Form spacing tweaks to match Bootstrap form spacing */
+ion-item {
+  margin-bottom: 0.75rem;
+}
+
+/* Buttons: allow using Bootstrap utility colors while preserving Ionic styling */
+ion-button[fill="solid"] {
+  --background: transparent;
+  --background-activated: transparent;
+}
+
+/* Small responsive tweak */
+@media (max-width: 576px) {
+  .app-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

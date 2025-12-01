@@ -1,0 +1,144 @@
+/* Estilos Bootstrap personalizados para Home (CRUD de estudiantes) */
+/* Utiliza clases de Bootstrap incluidas en index.html; aquí añadimos ajustes visuales específicos */
+
+:host {
+  display: block;
+  padding: 0;
+}
+
+/* Pasture overrides for Home page */
+:host ion-header ion-toolbar {
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+  color: var(--ion-color-primary-contrast);
+}
+
+:host ion-card {
+  background: rgba(255,255,255,0.98);
+  border: 1px solid rgba(20,75,24,0.06);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.home-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-pasture {
+  background: linear-gradient(90deg, var(--ion-color-secondary), var(--ion-color-primary));
+  color: white;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+
+.chart-wrapper {
+  height: 260px;
+  position: relative;
+}
+.chart-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.main-chart-card .chart-wrapper {
+  height: 340px;
+}
+
+.chart-overlay {
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  color: rgba(21,75,24,0.95);
+  background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255,255,255,0.2));
+}
+
+.main-chart-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.student-register-wrapper {
+  margin: 0 auto 1.5rem auto;
+}
+
+.card-title {
+  font-weight: 600;
+  color: #222;
+}
+
+/* Ajustes de formulario */
+.form-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.card .card-body {
+  padding: 1.25rem;
+}
+
+/* Mensajes */
+.alert {
+  margin-top: .5rem;
+  margin-bottom: .75rem;
+}
+
+/* Tabla de usuarios */
+.table {
+  margin-bottom: 0;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* Botones */
+.btn-sm {
+  padding: .25rem .5rem;
+  font-size: .85rem;
+}
+
+.d-grid .btn {
+  padding: .5rem 1rem;
+}
+
+/* Zona de edición */
+.editing-area {
+  margin-bottom: 1rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .ion-buttons-end {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: .5rem;
+  }
+}
+
+/* Suavizar sombras */
+.shadow-sm {
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+}
+
+/* Separación entre columnas en pantallas grandes */
+.row > .col-md-6 + .col-md-6 {
+  margin-top: 0;
+}
+
+/* Ajuste para que el botón logout luzca bien dentro de ion-toolbar */
+.ion-buttons-end .btn {
+  margin-top: 6px;
+}

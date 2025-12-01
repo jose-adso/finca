@@ -1,0 +1,7 @@
+ion-menu {
+  --background: linear-gradient(180deg, var(--page-background-top), var(--page-background-bottom));
+}
+
+ion-menu ion-content {
+  background: transparent;
+}
